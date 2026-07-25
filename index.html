@@ -185,6 +185,183 @@
       background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04) 8%, transparent 12%);
     }
 
+    .options-overlay,
+    .shop-overlay {
+      position: absolute;
+      inset: 18px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      z-index: 3;
+      background: rgba(2, 8, 18, 0.66);
+      backdrop-filter: blur(8px);
+    }
+
+    .options-overlay.active,
+    .shop-overlay.active {
+      display: flex;
+    }
+
+    .options-card,
+    .shop-card {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(45, 245, 255, 0.24);
+      background: rgba(3, 10, 27, 0.86);
+      box-shadow: 0 0 26px rgba(45, 245, 255, 0.16);
+    }
+
+    .options-btn,
+    .shop-buy-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(7, 20, 44, 0.92);
+      color: #dff9ff;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+
+    .options-btn:hover,
+    .shop-buy-btn:hover,
+    .shop-buy-btn:hover {
+      border-color: rgba(45, 245, 255, 0.3);
+      box-shadow: 0 0 16px rgba(45, 245, 255, 0.16);
+    }
+
+    .shop-card {
+      min-width: min(620px, 92vw);
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .shop-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.9rem;
+    }
+
+    .shop-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .shop-item {
+      display: grid;
+      grid-template-columns: 1.4fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .shop-item strong {
+      display: block;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .shop-item-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ship-preview {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      padding: 4px;
+      background: rgba(3, 10, 27, 0.8);
+      border: 1px solid rgba(45, 245, 255, 0.18);
+      box-shadow: inset 0 0 10px rgba(45, 245, 255, 0.12);
+    }
+
+    .shop-item small {
+      display: block;
+      color: #7dd7ff;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.74rem;
+    }
+
+    .shop-buy-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Fullscreen styles for the game canvas shell so it fills the screen */
+    .game-canvas-shell:fullscreen,
+    .game-canvas-shell:-webkit-full-screen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      padding: 18px;
+      margin: 0;
+      border-radius: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #02040a;
+    }
+
+    .game-canvas-shell:fullscreen canvas,
+    .game-canvas-shell:-webkit-full-screen canvas {
+      width: calc(100% - 36px) !important;
+      height: calc(100% - 36px) !important;
+      border-radius: 0 !important;
+    }
+
+    /* Compact options overlay while in fullscreen: top-right small panel */
+    .game-canvas-shell:fullscreen .options-overlay,
+    .game-canvas-shell:-webkit-full-screen .options-overlay {
+      inset: 18px 18px auto auto;
+      width: auto;
+      height: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      background: transparent;
+      pointer-events: auto;
+    }
+
+    .game-canvas-shell:fullscreen .options-card,
+    .game-canvas-shell:-webkit-full-screen .options-card {
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(2,8,18,0.6);
+      border: 1px solid rgba(45,245,255,0.14);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    .game-canvas-shell:fullscreen .options-btn,
+    .game-canvas-shell:-webkit-full-screen .options-btn {
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+
     .ui-bottom {
       display: grid;
       grid-template-columns: 1fr 1.4fr;
@@ -282,6 +459,53 @@
 
       <div class="game-canvas-shell">
         <div class="glass-overlay"></div>
+        <div class="options-overlay" id="optionsOverlay">
+          <div class="options-card">
+            <button class="options-btn" id="soundBtn">Sound: On</button>
+            <button class="options-btn" id="fullscreenBtn">Fullscreen</button>
+            <button class="options-btn" id="pauseBtn">Pause</button>
+          </div>
+        </div>
+        <div class="shop-overlay" id="shopOverlay">
+          <div class="shop-card">
+            <div class="shop-header">
+              <div>Shipyard</div>
+              <div id="shopCreditsLabel">Credits: 0</div>
+            </div>
+            <div class="shop-list">
+              <div class="shop-item">
+                <div class="shop-item-main">
+                  <canvas class="ship-preview" width="48" height="48" data-tier="1"></canvas>
+                  <div>
+                    <strong>Vanguard</strong>
+                    <small>Tier 1 • 1 shot • 10 credits</small>
+                  </div>
+                </div>
+                <button class="shop-buy-btn" data-tier="1">Buy</button>
+              </div>
+              <div class="shop-item">
+                <div class="shop-item-main">
+                  <canvas class="ship-preview" width="48" height="48" data-tier="2"></canvas>
+                  <div>
+                    <strong>Nova Blade</strong>
+                    <small>Tier 2 • 2 shots • 30 credits • unlocks after Vanguard</small>
+                  </div>
+                </div>
+                <button class="shop-buy-btn" data-tier="2">Buy</button>
+              </div>
+              <div class="shop-item">
+                <div class="shop-item-main">
+                  <canvas class="ship-preview" width="48" height="48" data-tier="3"></canvas>
+                  <div>
+                    <strong>Cosmos Aegis</strong>
+                    <small>Tier 3 • 3 shots • 50 credits • unlocks after Nova Blade</small>
+                  </div>
+                </div>
+                <button class="shop-buy-btn" data-tier="3">Buy</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <canvas id="c" width="900" height="700"></canvas>
       </div>
 
@@ -294,6 +518,10 @@
         <div class="panel-card">
           <strong>Progress</strong>
           <span id="progressLabel">0 / 100</span>
+        </div>
+        <div class="panel-card">
+          <strong>Credits</strong>
+          <span id="creditsLabel">0</span>
         </div>
       </div>
     </div>
@@ -332,7 +560,11 @@
     const K = {};
     onkeydown = e => {
       K[e.key.toLowerCase()] = 1;
-      if (e.code === 'Space') shoot();
+      if (e.code === 'Space') {
+        // Prevent default so focused buttons (in fullscreen) are not triggered by Space
+        e.preventDefault();
+        shoot();
+      }
     };
     onkeyup = e => K[e.key.toLowerCase()] = 0;
 
@@ -350,10 +582,77 @@
     const menuButtons = document.querySelectorAll('.ui-button');
     const levelCards = document.querySelectorAll('.action-panel:first-of-type .action-card');
     const loadoutCards = document.querySelectorAll('.action-panel:last-of-type .action-card');
+    const optionsOverlay = document.getElementById('optionsOverlay');
+    const shopOverlay = document.getElementById('shopOverlay');
+    const soundBtn = document.getElementById('soundBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const optionsBtns = document.querySelectorAll('.options-btn');
+    const shopButtons = Array.from(document.querySelectorAll('.shop-buy-btn'));
+    const creditsLabel = document.getElementById('creditsLabel');
+    const shopCreditsLabel = document.getElementById('shopCreditsLabel');
+    const _optionsTabIndexMap = new Map();
+    const canvasShell = document.querySelector('.game-canvas-shell');
 
     let currentView = 'Play';
     let selectedLevel = 1;
     let selectedShipColor = 'Blue';
+    let soundEnabled = true;
+    let isPaused = false;
+    let gameOverPlayed = false;
+    let credits = 0;
+    let equippedShipTier = 0;
+    let purchasedShips = { 1: false, 2: false, 3: false };
+
+    // Simple WebAudio-based Sound Manager (no external files)
+    const Sound = (function(){
+      let ctx = null, master = null;
+      function ensure() {
+        if (!soundEnabled) return null;
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (!master) { master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination); }
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+      function playOsc(freq, type='sine', dur=0.08, vol=0.4) {
+        const c = ensure(); if (!c) return;
+        const o = c.createOscillator(); const g = c.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.value = vol;
+        o.connect(g); g.connect(master);
+        o.start();
+        g.gain.setValueAtTime(vol, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
+        o.stop(c.currentTime + dur + 0.02);
+      }
+      function playNoise(len = 0.18, vol = 0.6) {
+        const c = ensure(); if (!c) return;
+        const buffer = c.createBuffer(1, c.sampleRate * len, c.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+        const src = c.createBufferSource(); src.buffer = buffer;
+        const g = c.createGain(); g.gain.value = vol;
+        src.connect(g); g.connect(master);
+        src.start();
+      }
+      return {
+        shoot() { playOsc(1000, 'sawtooth', 0.06, 0.35); },
+        explosion() { playNoise(0.22, 0.6); playOsc(160, 'square', 0.18, 0.18); },
+        pickup(kind) {
+          if (!ensure()) return;
+          if (kind === 'heal') { playOsc(740, 'sine', 0.12, 0.28); playOsc(980, 'sine', 0.1, 0.16); }
+          else if (kind === 'rapid') { playOsc(880, 'triangle', 0.06, 0.26); }
+          else if (kind === 'shield') { playOsc(520, 'sine', 0.14, 0.32); }
+          else if (kind === 'freeze') { playOsc(520, 'sine', 0.12, 0.2); playOsc(760, 'sine', 0.12, 0.12); }
+          else if (kind === 'multishot') { playOsc(720, 'sawtooth', 0.08, 0.3); }
+          else if (kind === 'bomb') { this.explosion(); }
+          else { playOsc(700, 'sine', 0.08, 0.2); }
+        },
+        bossHit() { playOsc(120, 'square', 0.16, 0.5); playNoise(0.12, 0.18); },
+        gameOver() { playOsc(1200, 'sine', 0.12, 0.28); playOsc(220, 'sine', 0.8, 0.6); },
+        pauseToggle() { playOsc(440, 'sine', 0.08, 0.18); }
+      };
+    })();
 
     const shipPalettes = {
       Blue: { body: '#102038', accent: '#0ff', trim: '#7af3ff' },
@@ -397,16 +696,55 @@
       }
     };
 
+    const bossTypes = [
+      { name: 'Vortex Warden', accent: '#00f0ff', hull: '#10354a', power: 'spread', hp: 320, max: 320 },
+      { name: 'Storm Reaver', accent: '#ff6b9f', hull: '#2c0e23', power: 'homing', hp: 360, max: 360 },
+      { name: 'Apex Guardian', accent: '#ff9b3d', hull: '#2a1308', power: 'burst', hp: 400, max: 400 }
+    ];
+
     function applyPortalTheme() {
       const theme = portalThemes[selectedLevel] || portalThemes[1];
       document.body.style.background = theme.body;
       cv.style.background = theme.canvas;
     }
 
+    function spawnBoss() {
+      const cfg = bossTypes[Math.floor(score / 200) % bossTypes.length] || bossTypes[0];
+      boss = {
+        x: 450,
+        y: 100,
+        hp: cfg.hp,
+        max: cfg.max,
+        dir: 3,
+        cfg,
+        timer: 0,
+        attackTimer: 0
+      };
+    }
+
+    function updateOptionsPanel() {
+      optionsOverlay.classList.toggle('active', currentView === 'Options');
+      shopOverlay.classList.toggle('active', currentView === 'Shop');
+      soundBtn.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+      pauseBtn.textContent = isPaused ? 'Resume' : 'Pause';
+    }
+
+    function updateHud() {
+      scoreLabel.textContent = score;
+      healthLabel.textContent = Math.max(0, Math.ceil(p.hp));
+      levelLabel.textContent = level;
+      progressLabel.textContent = `${score} / 100`;
+      powerLabel.textContent = p.spread > 0 ? 'Multishot' : p.rapid > 0 ? 'Rapid' : 'Normal';
+      creditsLabel.textContent = credits;
+      shopCreditsLabel.textContent = `Credits: ${credits}`;
+    }
+
     function updateMenuSelection() {
       menuButtons.forEach(button => {
         button.classList.toggle('active', button.textContent === currentView);
       });
+      updateOptionsPanel();
+      updateShopUI();
     }
 
     function updateLevelSelection() {
@@ -422,11 +760,130 @@
       });
     }
 
+    function getShipBulletCount() {
+      const tierShots = equippedShipTier === 1 ? 1 : equippedShipTier === 2 ? 2 : equippedShipTier === 3 ? 3 : 1;
+      return Math.max(1, tierShots + (p.spread > 0 ? 1 : 0));
+    }
+
+    function updateShopUI() {
+      shopButtons.forEach(btn => {
+        const tier = Number(btn.dataset.tier);
+        const price = tier === 1 ? 10 : tier === 2 ? 30 : 50;
+        const canAfford = credits >= price;
+        const unlocked = tier === 1 ? true : tier === 2 ? purchasedShips[1] : purchasedShips[2];
+
+        if (!unlocked) {
+          btn.textContent = tier === 2 ? 'Need Tier 1' : 'Need Tier 2';
+          btn.disabled = true;
+        } else if (purchasedShips[tier]) {
+          btn.textContent = equippedShipTier === tier ? 'Equipped' : 'Equip';
+          btn.disabled = false;
+        } else if (!canAfford) {
+          btn.textContent = `Need ${price}`;
+          btn.disabled = true;
+        } else {
+          btn.textContent = `Buy ${price}`;
+          btn.disabled = false;
+        }
+      });
+    }
+
+    function buyShip(tier) {
+      const price = tier === 1 ? 10 : tier === 2 ? 30 : 50;
+      const unlocked = tier === 1 ? true : tier === 2 ? purchasedShips[1] : purchasedShips[2];
+
+      if (!unlocked) return;
+
+      if (purchasedShips[tier]) {
+        equippedShipTier = tier;
+        updateShopUI();
+        updateHud();
+        return;
+      }
+
+      if (credits < price) return;
+
+      credits -= price;
+      purchasedShips[tier] = true;
+      equippedShipTier = tier;
+      updateShopUI();
+      updateHud();
+      if (soundEnabled) Sound.pickup('multishot');
+    }
+
+    function defeatBoss() {
+      if (!boss) return;
+      const bossX = boss.x;
+      const bossY = boss.y;
+      boom(bossX, bossY, 200);
+      score += 500;
+      credits += 5;
+      bossBullets.length = 0;
+      boss = null;
+      updateHud();
+    }
+
     menuButtons.forEach(button => {
       button.addEventListener('click', () => {
         currentView = button.textContent;
         updateMenuSelection();
       });
+    });
+
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      updateOptionsPanel();
+      if (soundEnabled) { try { Sound.shoot(); } catch (e) {} }
+    });
+
+    shopButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buyShip(Number(btn.dataset.tier));
+      });
+    });
+
+    fullscreenBtn.addEventListener('click', () => {
+      const el = canvasShell || document.documentElement;
+      if (!document.fullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen();
+        else if (el.webkitRequestFullScreen) el.webkitRequestFullScreen();
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      const fs = !!document.fullscreenElement;
+      fullscreenBtn.textContent = fs ? 'Exit Fullscreen' : 'Fullscreen';
+      optionsOverlay.classList.toggle('fs', fs);
+      // ensure overlay receives correct layout when shell is fullscreen
+      if (fs) {
+        // blur anything focused so Space won't activate a focused button
+        try { document.activeElement && document.activeElement.blur(); } catch (e) {}
+        optionsOverlay.classList.add('active');
+        // remove options buttons from tab order to avoid accidental activation by keyboard
+        optionsBtns.forEach(btn => {
+          _optionsTabIndexMap.set(btn, btn.tabIndex);
+          btn.tabIndex = -1;
+        });
+      } else {
+        // restore previous tabindex values
+        optionsBtns.forEach(btn => {
+          const prev = _optionsTabIndexMap.get(btn);
+          btn.tabIndex = (typeof prev === 'number') ? prev : 0;
+        });
+        if (currentView !== 'Options') {
+          optionsOverlay.classList.remove('active');
+        }
+      }
+    });
+
+    pauseBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      if (soundEnabled) Sound.pauseToggle();
+      updateOptionsPanel();
     });
 
     levelCards.forEach((card, index) => {
@@ -446,14 +903,20 @@
     updateMenuSelection();
     updateLevelSelection();
     updateLoadoutSelection();
+    updateOptionsPanel();
+    updateShopUI();
+    updateHud();
+    drawShopShipPreviews();
 
     function shoot() {
-      let n = p.spread ? 3 : 1;
+      let n = getShipBulletCount();
+      if (p.spread > 0) n += 1;
       for (let i = 0; i < n; i++) {
         let vx = 0;
-        if (n === 3) vx = (i - 1) * 2;
+        if (n > 1) vx = (i - (n - 1) / 2) * 2.2;
         bullets.push({ x: p.x, y: p.y - 45, vx, vy: -12 });
       }
+      if (soundEnabled) Sound.shoot();
     }
 
     let lastTime = performance.now();
@@ -463,6 +926,7 @@
 
     function boom(x, y, n) {
       shake = 12;
+      if (soundEnabled) Sound.explosion();
       for (let i = 0; i < n; i++) {
         parts.push({ x, y, dx: (Math.random() - .5) * 10, dy: (Math.random() - .5) * 10, l: 45, c: ["orange", "yellow", "cyan"][i % 3] });
       }
@@ -475,14 +939,42 @@
       ctx.shadowBlur = 26;
       ctx.shadowColor = palette.accent;
       ctx.fillStyle = palette.body;
-      ctx.fillRect(-8, -26, 16, 14);
-      ctx.fillRect(-12, -12, 24, 12);
-      ctx.fillRect(-20, -10, 40, 18);
-      ctx.fillRect(-10, 8, 20, 8);
-      ctx.fillRect(-6, -30, 4, 10);
-      ctx.fillRect(2, -30, 4, 10);
-      ctx.fillRect(-18, -6, 6, 10);
-      ctx.fillRect(12, -6, 6, 10);
+
+      if (equippedShipTier >= 3) {
+        ctx.fillRect(-16, -28, 32, 16);
+        ctx.fillRect(-24, -12, 48, 18);
+        ctx.fillRect(-12, 8, 24, 10);
+        ctx.fillRect(-6, -36, 4, 12);
+        ctx.fillRect(2, -36, 4, 12);
+        ctx.fillRect(-22, -2, 8, 14);
+        ctx.fillRect(14, -2, 8, 14);
+        ctx.fillRect(-8, -18, 16, 8);
+      } else if (equippedShipTier >= 2) {
+        ctx.fillRect(-12, -28, 24, 14);
+        ctx.fillRect(-18, -12, 36, 18);
+        ctx.fillRect(-10, 8, 20, 10);
+        ctx.fillRect(-7, -32, 4, 10);
+        ctx.fillRect(3, -32, 4, 10);
+        ctx.fillRect(-18, -2, 8, 14);
+        ctx.fillRect(10, -2, 8, 14);
+      } else if (equippedShipTier >= 1) {
+        ctx.fillRect(-10, -24, 20, 12);
+        ctx.fillRect(-14, -12, 28, 16);
+        ctx.fillRect(-8, 8, 16, 8);
+        ctx.fillRect(-6, -28, 4, 10);
+        ctx.fillRect(2, -28, 4, 10);
+        ctx.fillRect(-16, -4, 8, 10);
+        ctx.fillRect(8, -4, 8, 10);
+      } else {
+        ctx.fillRect(-8, -26, 16, 14);
+        ctx.fillRect(-12, -12, 24, 12);
+        ctx.fillRect(-20, -10, 40, 18);
+        ctx.fillRect(-10, 8, 20, 8);
+        ctx.fillRect(-6, -30, 4, 10);
+        ctx.fillRect(2, -30, 4, 10);
+        ctx.fillRect(-18, -6, 6, 10);
+        ctx.fillRect(12, -6, 6, 10);
+      }
 
       ctx.fillStyle = palette.accent;
       ctx.fillRect(-4, -22, 3, 8);
@@ -528,13 +1020,14 @@
       ctx.restore();
     }
 
-    function drawBossShip(x, y) {
+    function drawBossShip(bossData) {
+      const cfg = bossData.cfg || bossTypes[0];
       ctx.save();
-      ctx.translate(x, y);
+      ctx.translate(bossData.x, bossData.y);
       ctx.shadowBlur = 28;
-      ctx.shadowColor = "#ff3dbb";
+      ctx.shadowColor = cfg.accent;
 
-      ctx.fillStyle = "#220a2a";
+      ctx.fillStyle = cfg.hull;
       ctx.fillRect(-36, -26, 72, 18);
       ctx.fillRect(-44, -10, 88, 22);
       ctx.fillRect(-30, 12, 60, 14);
@@ -543,55 +1036,169 @@
       ctx.fillRect(-24, 8, 8, 16);
       ctx.fillRect(16, 8, 8, 16);
 
-      ctx.fillStyle = "#ff5af7";
+      ctx.fillStyle = cfg.accent;
       ctx.fillRect(-28, -22, 12, 8);
       ctx.fillRect(16, -22, 12, 8);
       ctx.fillRect(-14, 0, 28, 10);
       ctx.fillRect(-6, 24, 12, 8);
+      if (cfg.power === 'spread') {
+        ctx.fillRect(-40, -14, 10, 10);
+        ctx.fillRect(30, -14, 10, 10);
+      } else if (cfg.power === 'homing') {
+        ctx.beginPath(); ctx.arc(0, -10, 10, 0, Math.PI * 2); ctx.fill();
+      } else if (cfg.power === 'burst') {
+        ctx.fillRect(-18, -32, 36, 8);
+      }
 
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = '#fff';
       ctx.fillRect(-6, -36, 12, 6);
       ctx.fillRect(-12, -8, 6, 6);
       ctx.fillRect(6, -8, 6, 6);
       ctx.fillRect(-10, 8, 20, 4);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
       ctx.lineWidth = 2;
       ctx.strokeRect(-44, -10, 88, 22);
       ctx.restore();
     }
 
+    function drawShipPreview(ctx, tier) {
+      ctx.clearRect(0, 0, 48, 48);
+      ctx.save();
+      ctx.translate(24, 24);
+      const palette = tier === 3 ? shipPalettes.Blue : tier === 2 ? shipPalettes.Green : shipPalettes.Red;
+      ctx.shadowBlur = 14;
+      ctx.shadowColor = palette.accent;
+      ctx.fillStyle = palette.body;
+      if (tier >= 3) {
+        ctx.fillRect(-12, -14, 24, 10);
+        ctx.fillRect(-16, -4, 32, 12);
+        ctx.fillRect(-8, 8, 16, 8);
+        ctx.fillRect(-6, -20, 4, 8);
+        ctx.fillRect(2, -20, 4, 8);
+      } else if (tier === 2) {
+        ctx.fillRect(-10, -13, 20, 8);
+        ctx.fillRect(-14, -5, 28, 10);
+        ctx.fillRect(-8, 5, 16, 8);
+        ctx.fillRect(-5, -18, 4, 8);
+        ctx.fillRect(1, -18, 4, 8);
+      } else {
+        ctx.fillRect(-8, -12, 16, 8);
+        ctx.fillRect(-12, -4, 24, 10);
+        ctx.fillRect(-8, 6, 16, 8);
+      }
+      ctx.fillStyle = palette.accent;
+      ctx.fillRect(-2, -10, 4, 6);
+      ctx.fillRect(-2, 2, 4, 4);
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(-12, -4, 24, 10);
+      ctx.restore();
+    }
+
+    function drawShopShipPreviews() {
+      document.querySelectorAll('.ship-preview').forEach(canvas => {
+        const tier = Number(canvas.dataset.tier || 1);
+        drawShipPreview(canvas.getContext('2d'), tier);
+      });
+    }
+
     function drawPowerOrb(x, y, kind) {
-      const palette = {
-        heal: { fill: "#26ff92", glow: "#79ffd0" },
-        rapid: { fill: "#2df5ff", glow: "#9bf7ff" },
-        shield: { fill: "#ffe25a", glow: "#fff0a7" },
-        freeze: { fill: "#4ea6ff", glow: "#9fd1ff" },
-        multishot: { fill: "#ff6ef7", glow: "#ffb0f7" },
-        bomb: { fill: "#ff9b3d", glow: "#ffd093" }
+      const palettes = {
+        heal: { fill: '#00ff79', glow: 'rgba(0,255,121,0.92)', inner: '#052816' },
+        rapid: { fill: '#00ddff', glow: 'rgba(0,221,255,0.9)', inner: '#041a24' },
+        shield: { fill: '#ffdf3b', glow: 'rgba(255,223,59,0.92)', inner: '#272116' },
+        freeze: { fill: '#4db8ff', glow: 'rgba(77,184,255,0.9)', inner: '#062033' },
+        multishot: { fill: '#ff66e0', glow: 'rgba(255,102,224,0.9)', inner: '#2a0724' },
+        bomb: { fill: '#ff7a2a', glow: 'rgba(255,122,42,0.92)', inner: '#2b1206' }
       };
-      const color = palette[kind] || palette.rapid;
+      const p = palettes[kind] || palettes.rapid;
 
       ctx.save();
       ctx.translate(x, y);
-      ctx.shadowBlur = 16;
-      ctx.shadowColor = color.glow;
-      ctx.fillStyle = color.fill;
-      ctx.fillRect(-10, -10, 20, 20);
-      ctx.fillStyle = "#071a2d";
-      ctx.fillRect(-6, -6, 12, 12);
-      ctx.fillStyle = color.glow;
-      ctx.fillRect(-2, -8, 4, 16);
-      ctx.fillRect(-8, -2, 16, 4);
-      ctx.strokeStyle = "rgba(255,255,255,0.25)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(-10, -10, 20, 20);
+
+      // soft halo (subtle)
+      ctx.beginPath();
+      ctx.fillStyle = p.glow;
+      ctx.globalAlpha = 0.08;
+      ctx.arc(0, 0, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      // outer square glowing plate (reduced blur)
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = p.glow;
+      ctx.fillStyle = p.fill;
+      roundRect(ctx, -12, -12, 24, 24, 5);
+      ctx.fill();
+
+      // inner inset (reduced shadow)
+      ctx.shadowBlur = 3;
+      ctx.shadowColor = 'rgba(0,0,0,0.16)';
+      ctx.fillStyle = p.inner;
+      roundRect(ctx, -8, -8, 16, 16, 3);
+      ctx.fill();
+
+      // cross detail (denotes orb type)
+      ctx.fillStyle = p.glow;
+      if (kind === 'heal') {
+        ctx.fillRect(-2, -8, 4, 16);
+        ctx.fillRect(-8, -2, 16, 4);
+      } else if (kind === 'rapid') {
+        ctx.fillRect(-6, -2, 12, 4);
+        ctx.fillRect(-2, -6, 4, 12);
+        ctx.fillRect(-10, -2, 4, 4);
+        ctx.fillRect(6, -2, 4, 4);
+      } else if (kind === 'shield') {
+        ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = p.glow; ctx.lineWidth = 2; ctx.stroke();
+      } else if (kind === 'freeze') {
+        ctx.fillStyle = p.glow; ctx.fillRect(-2, -10, 4, 20);
+        ctx.fillRect(-10, -2, 20, 4);
+      } else if (kind === 'multishot') {
+        ctx.fillRect(-8, -2, 4, 4);
+        ctx.fillRect(4, -2, 4, 4);
+        ctx.fillRect(-2, -8, 4, 4);
+        ctx.fillRect(-2, 4, 4, 4);
+      } else if (kind === 'bomb') {
+        ctx.beginPath(); ctx.moveTo(-6,6); ctx.lineTo(6,6); ctx.lineTo(0,-8); ctx.closePath(); ctx.fill();
+      } else {
+        ctx.fillRect(-2, -8, 4, 16);
+      }
+
+      // glossy highlight (subtle)
+      ctx.globalAlpha = 0.14;
+      ctx.fillStyle = '#ffffff';
+      roundRect(ctx, -10, -12, 12, 6, 3);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
       ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
     }
 
     function loop(time) {
       if (!time) time = performance.now();
       const dt = Math.min((time - lastTime) / 1000, 0.04);
+      if (isPaused) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = 'rgba(2, 8, 18, 0.7)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '600 42px "Segoe UI", sans-serif';
+        ctx.fillText('PAUSED', 320, 340);
+        requestAnimationFrame(loop);
+        return;
+      }
       lastTime = time;
       enemySpawnTimer += dt * 1000;
       dropSpawnTimer += dt * 1000;
@@ -662,6 +1269,7 @@
         if (Math.abs(e.x - p.x) < 24 && Math.abs(e.y - p.y) < 24) {
           p.hp -= 20;
           boom(e.x, e.y, 70);
+          if (soundEnabled) Sound.explosion();
           enemies.splice(i, 1);
           continue;
         }
@@ -674,9 +1282,10 @@
               score += 10;
               if (score % 100 === 0) level++;
               if (score > 0 && score % 200 === 0 && !boss) {
-                boss = { x: 450, y: 100, hp: 300, max: 300, dir: 3 };
+                spawnBoss();
               }
               boom(e.x, e.y, 90);
+              if (soundEnabled) Sound.explosion();
               enemies.splice(i, 1);
             }
             break;
@@ -690,12 +1299,35 @@
         d.y = (d.y || 0) + 3 * dt * 60;
         drawPowerOrb(d.x, d.y, d.t);
         if (Math.abs(d.x - p.x) < 20 && Math.abs(d.y - p.y) < 20) {
-          if (d.t === "heal") p.hp = Math.min(p.max, p.hp + 30);
-          else if (d.t === "rapid") { p.rapid = 600; p.spread = 600; }
-          else if (d.t === "shield") { p.hp = Math.min(p.max, p.hp + 50); }
-          else if (d.t === "freeze") { for (const e of enemies) e.vy *= 0.5; }
-          else if (d.t === "multishot") { p.spread = 1200; }
-          else if (d.t === "bomb") { enemies.length = 0; score += 50; }
+          if (d.t === "heal") { p.hp = Math.min(p.max, p.hp + 30); if (soundEnabled) Sound.pickup('heal'); }
+          else if (d.t === "rapid") { p.rapid = 600; p.spread = 600; if (soundEnabled) Sound.pickup('rapid'); }
+          else if (d.t === "shield") { p.hp = Math.min(p.max, p.hp + 50); if (soundEnabled) Sound.pickup('shield'); }
+          else if (d.t === "freeze") { for (const e of enemies) e.vy *= 0.5; if (soundEnabled) Sound.pickup('freeze'); }
+          else if (d.t === "multishot") { p.spread = 1200; if (soundEnabled) Sound.pickup('multishot'); }
+          else if (d.t === "bomb") {
+            // explode each visible enemy with the same boom animation
+            for (let k = enemies.length - 1; k >= 0; k--) {
+              const e = enemies[k];
+              boom(e.x, e.y, 90);
+              score += 10;
+              enemies.splice(k, 1);
+            }
+            // damage boss if present instead of instant kill
+            if (boss) {
+              // configurable fraction of boss max HP to remove
+              const fraction = 0.18; // ~18% of boss max HP per bomb pickup
+              const dmg = Math.max(20, Math.floor((boss.max || 300) * fraction));
+              boom(boss.x, boss.y, 140); // show a strong impact
+              boss.hp = Math.max(0, boss.hp - dmg);
+              score += Math.floor(dmg / 2); // award points proportional to damage
+              if (soundEnabled) Sound.bossHit();
+              if (soundEnabled) Sound.explosion();
+              // if this damage kills the boss, finalize kill
+              if (boss.hp <= 0) {
+                defeatBoss();
+              }
+            }
+          }
           drops.splice(i, 1);
         }
       }
@@ -716,38 +1348,64 @@
       if (boss) {
         boss.x += boss.dir * dt * 60;
         if (boss.x < 80 || boss.x > 820) boss.dir *= -1;
-        drawBossShip(boss.x, boss.y);
-        ctx.fillStyle = "#fff";
+        drawBossShip(boss);
+        ctx.fillStyle = '#fff';
         ctx.font = "bold 20px 'Segoe UI', sans-serif";
-        ctx.fillText("BOSS", 390, 25);
+        const bossLabel = (boss.cfg && boss.cfg.name ? boss.cfg.name.toUpperCase() : 'BOSS');
+        const bossLabelWidth = ctx.measureText(bossLabel).width;
+        ctx.fillText(bossLabel, 450 - bossLabelWidth / 2, 25);
         ctx.strokeRect(250, 40, 400, 18);
-        ctx.fillStyle = "#f0f";
+        ctx.fillStyle = boss.cfg && boss.cfg.accent ? boss.cfg.accent : '#f0f';
         ctx.fillRect(250, 40, 400 * (boss.hp / boss.max), 18);
         for (let j = bullets.length - 1; j >= 0; j--) {
           let b = bullets[j];
+          if (!boss) break;
           if (Math.abs(b.x - boss.x) < 60 && Math.abs(b.y - boss.y) < 30) {
             boss.hp--;
+            if (soundEnabled) Sound.bossHit();
             bullets.splice(j, 1);
+            if (boss.hp <= 0) {
+              defeatBoss();
+              break;
+            }
           }
         }
-        if (boss.hp <= 0) { boom(boss.x, boss.y, 200); score += 500; boss = null; }
+        if (boss && boss.hp <= 0) { defeatBoss(); }
       }
 
       if (boss) {
-        boss.timer = (boss.timer || 0) + dt * 60;
-        if (boss.timer >= 20) {
-          boss.timer -= 20;
+        boss.attackTimer = (boss.attackTimer || 0) + dt * 60;
+        const attackRate = boss.cfg && boss.cfg.power === 'burst' ? 12 : boss.cfg && boss.cfg.power === 'spread' ? 18 : 16;
+        if (boss.attackTimer >= attackRate) {
+          boss.attackTimer -= attackRate;
           let dx = p.x - boss.x, dy = p.y - boss.y;
           let d = Math.hypot(dx, dy) || 1;
-          bossBullets.push({ x: boss.x, y: boss.y + 30, vx: dx / d * 5, vy: dy / d * 5 });
+          if (boss.cfg && boss.cfg.power === 'spread') {
+            for (let i = -1; i <= 1; i++) {
+              bossBullets.push({ x: boss.x, y: boss.y + 30, vx: (dx / d * 4) + i * 1.2, vy: (dy / d * 4) + i * 0.5, deflected: false });
+            }
+          } else if (boss.cfg && boss.cfg.power === 'homing') {
+            bossBullets.push({ x: boss.x, y: boss.y + 30, vx: dx / d * 4, vy: dy / d * 4, deflected: false, homing: true });
+          } else {
+            bossBullets.push({ x: boss.x, y: boss.y + 30, vx: dx / d * 5, vy: dy / d * 5, deflected: false });
+            bossBullets.push({ x: boss.x, y: boss.y + 30, vx: (dx / d * 5) + 1.6, vy: (dy / d * 5) + 0.4, deflected: false });
+            bossBullets.push({ x: boss.x, y: boss.y + 30, vx: (dx / d * 5) - 1.6, vy: (dy / d * 5) - 0.4, deflected: false });
+          }
         }
       }
 
       for (let i = bossBullets.length - 1; i >= 0; i--) {
         let bb = bossBullets[i];
+        if (bb.homing && boss) {
+          const dx = p.x - bb.x;
+          const dy = p.y - bb.y;
+          const d = Math.hypot(dx, dy) || 1;
+          bb.vx += (dx / d) * 0.06;
+          bb.vy += (dy / d) * 0.06;
+        }
         bb.x += bb.vx * dt * 60;
         bb.y += bb.vy * dt * 60;
-        ctx.fillStyle = bb.deflected ? "#0ff" : "#f33";
+        ctx.fillStyle = bb.deflected ? '#0ff' : (boss && boss.cfg && boss.cfg.accent ? boss.cfg.accent : '#f33');
         ctx.beginPath();
         ctx.arc(bb.x, bb.y, 5, 0, Math.PI * 2);
         ctx.fill();
@@ -756,7 +1414,9 @@
             let b = bullets[j];
             if (Math.abs(bb.x - b.x) < 10 && Math.abs(bb.y - b.y) < 10) {
               bullets.splice(j, 1);
-              let dx = boss.x - bb.x, dy = boss.y - bb.y, d = Math.hypot(dx, dy) || 1;
+              let dx = boss ? boss.x - bb.x : 0;
+              let dy = boss ? boss.y - bb.y : 0;
+              let d = Math.hypot(dx, dy) || 1;
               bb.vx = dx / d * 8;
               bb.vy = dy / d * 8;
               bb.deflected = true;
@@ -781,6 +1441,7 @@
       ctx.fillRect(20, 100, p.hp * 2.2, 18);
 
       if (p.hp <= 0) {
+        if (!gameOverPlayed) { if (soundEnabled) Sound.gameOver(); gameOverPlayed = true; }
         ctx.fillStyle = "rgba(0,0,0,.7)";
         ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = "#ff3b3b";
@@ -789,11 +1450,7 @@
         return;
       }
 
-      scoreLabel.textContent = score;
-      healthLabel.textContent = Math.max(0, Math.ceil(p.hp));
-      levelLabel.textContent = level;
-      progressLabel.textContent = `${score} / 100`;
-      powerLabel.textContent = p.spread > 0 ? 'Multishot' : p.rapid > 0 ? 'Rapid' : 'Normal';
+      updateHud();
 
       requestAnimationFrame(loop);
     }
